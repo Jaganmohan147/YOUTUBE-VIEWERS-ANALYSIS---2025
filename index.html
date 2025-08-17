@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YouTube Viewers Analysis - 2025</title>
+
+<!-- SheetJS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: url('https://images.unsplash.com/photo-1603791440384-56cd371ee9a7') no-repeat center center/cover;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+header {
+    background: rgba(0,0,0,0.8);
+    padding: 10px;
+    text-align: center;
+    font-size: 1.5em;
+    font-weight: bold;
+}
+.container {
+    flex: 1;
+    display: flex;
+}
+nav {
+    width: 250px;
+    background: rgba(0,0,0,0.85);
+    padding-top: 20px;
+    transition: transform 0.3s ease;
+}
+nav a {
+    display: block;
+    padding: 12px;
+    color: white;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+nav a:hover {
+    background: rgba(255,255,255,0.2);
+}
+main {
+    flex: 1;
+    padding: 20px;
+    background: rgba(0,0,0,0.6);
+    overflow-y: auto;
+}
+section {
+    display: none;
+}
+section.active {
+    display: block;
+}
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+}
+footer {
+    background: rgba(0,0,0,0.85);
+    text-align: center;
+    padding: 10px;
+    font-size: 0.9em;
+    position: sticky;
+    bottom: 0;
+    color: #ccc;
+}
+.burger {
+    display: none;
+    position: absolute;
+    left: 10px;
+    top: 15px;
+    cursor: pointer;
+    font-size: 24px;
+}
+@media(max-width: 768px) {
+    nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100%;
+        transform: translateX(-100%);
+        z-index: 100;
+    }
+    nav.active {
+        transform: translateX(0);
+    }
+    .burger {
+        display: block;
+    }
+    .container {
+        flex-direction: column;
+    }
+}
+canvas {
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 8px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <span class="burger" onclick="toggleMenu()">☰</span>
+    YOUTUBE VIEWERS ANALYSIS - 2025
+</header>
+
+<div class="container">
+    <nav id="sidebar">
+        <a href="#" onclick="showSection('abstract')">Abstract</a>
+        <a href="#" onclick="showSection('introduction')">Introduction</a>
+        <a href="#" onclick="showSection('proposed')">Proposed System</a>
+        <a href="#" onclick="showSection('existing')">Existing System</a>
+        <a href="#" onclick="showSection('technology')">Technology</a>
+        <a href="#" onclick="showSection('analysis')">Analysis</a>
+        <a href="#" onclick="showSection('team')">Team Members</a>
+    </nav>
+
+    <main>
+        <section id="abstract" class="active">
+            <div class="card"><h2>Abstract</h2>
+            <p>This project presents a static, responsive website that summarizes and visualizes key insights about YouTube viewers in 2025—covering audience demographics, device usage, watch-time patterns, content categories, and engagement behaviors. Built purely with HTML and CSS, the site focuses on clear information architecture and visual hierarchy (cards, grids, badges, and simple infographics made with CSS shapes) to communicate trends without JavaScript. The work aims to serve as an educational showcase on how structured content, typography, and layout alone can deliver an effective analysis narrative and a polished presentation layer suitable for academic submission or portfolio display.</p></div>
+        </section>
+
+        <section id="introduction">
+            <div class="card"><h2>Introduction</h2>
+            <p>YouTube remains one of the most influential platforms for content consumption, with creators, brands, and educators relying on it to reach global audiences. Understanding viewer behavior—who they are, what devices they use, when they watch, and which content they prefer—is crucial. This project creates an informational website that compiles and presents typical viewer analysis themes for 2025 in a clean, accessible format using just HTML and CSS. Emphasis is placed on semantic markup, responsive layout, and print-friendly styling so the content can double as a report.</p></div>
+        </section>
+
+        <section id="proposed">
+            <div class="card"><h2>Proposed System</h2>
+            <p>A sectioned, responsive static website with dedicated pages/sections for: Overview, Demographics, Devices, Watch-Time, Content Categories, Engagement, and Key Takeaways.
+
+CSS-only visuals: badges, progress bars, comparison cards, and callouts to mimic simple charts without JS.
+
+Semantic HTML for headings, lists, figures, captions, and references—improving accessibility and SEO.
+
+Print stylesheet to export the site as a neat PDF/report from the browser.</p></div>
+        </section>
+
+        <section id="existing">
+            <div class="card"><h2>Existing System</h2>
+            <p>Information on YouTube audience trends is often scattered across articles and dashboards.
+
+Many educational demos require JavaScript or external libraries to look presentable.
+
+Some static pages mix content and style poorly, leading to accessibility and readability issues.
+
+Students often lack a simple, standards-based template to present “analysis” narratives without datasets or JS.</p></div>
+        </section>
+
+        <section id="technology">
+            <div class="card"><h2>Technology</h2>
+            <p>HTML5, CSS3, JavaScript, Chart.js, and SheetJS (xlsx).</p></div>
+        </section>
+
+        <section id="analysis">
+            <div class="card">
+                <button onclick="loadDemoData()">Load Demo Data</button>
+                <label for="fileInput" style="margin-left:10px;cursor:pointer;">Upload Excel File</label>
+                <input type="file" id="fileInput" accept=".xlsx,.xls" style="display:none;">
+            </div>
+            <div class="card"><canvas id="viewsChart"></canvas></div>
+            <div class="card"><canvas id="watchTimeChart"></canvas></div>
+            <div class="card"><canvas id="likesChart"></canvas></div>
+            <div class="card"><canvas id="commentsChart"></canvas></div>
+            <div class="card"><canvas id="sharesChart"></canvas></div>
+        </section>
+
+        <section id="team">
+            <div class="card"><h2>Team Members</h2>
+                <ul>
+                     <li>K. Prudhvi — Y237258027</li>
+  <li>P. Pavan Kumar — Y237258040</li>
+  <li>P. Hari Sri — Y237258041</li>
+  <li>P. Hemanth — Y237258042</li>
+  <li>P. V. Naga Lakshmi — Y237258043</li>
+  <li>P. Ganesh — Y237258045</li>
+  <li>P. Vijendra — Y237258046</li>
+  <li>R. Vamsi Prem Kumar — Y237258047</li>
+  <li>S. Nagalakshmi — Y237258048</li>
+  <li>Sanjida Parvin — Y237258049</li>              </ul>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer>
+    This project is designed by B.Com students from SSR Degree College under the guidance of K. Jagan Sir.
+</footer>
+
+<script>
+function showSection(id) {
+    document.querySelectorAll('section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (window.innerWidth <= 768) toggleMenu();
+}
+function toggleMenu() {
+    document.getElementById('sidebar').classList.toggle('active');
+}
+
+let charts = {};
+
+function renderCharts(data) {
+    const labels = data.map(row => row.Date);
+    const views = data.map(row => row.Views);
+    const watchTime = data.map(row => row["Watch Time (hours)"]);
+    const likes = data.map(row => row.Likes);
+    const comments = data.map(row => row.Comments);
+    const shares = data.map(row => row.Shares);
+
+    if (charts.viewsChart) Object.values(charts).forEach(ch => ch.destroy());
+
+    charts.viewsChart = new Chart(document.getElementById('viewsChart'), {
+        type: 'line',
+        data: { labels, datasets: [{ label: 'Views', data: views, borderColor: 'red', fill: false }] }
+    });
+    charts.watchTimeChart = new Chart(document.getElementById('watchTimeChart'), {
+        type: 'line',
+        data: { labels, datasets: [{ label: 'Watch Time (hrs)', data: watchTime, borderColor: 'orange', fill: false }] }
+    });
+    charts.likesChart = new Chart(document.getElementById('likesChart'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label: 'Likes', data: likes, backgroundColor: 'green' }] }
+    });
+    charts.commentsChart = new Chart(document.getElementById('commentsChart'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label: 'Comments', data: comments, backgroundColor: 'blue' }] }
+    });
+    charts.sharesChart = new Chart(document.getElementById('sharesChart'), {
+        type: 'bar',
+        data: { labels, datasets: [{ label: 'Shares', data: shares, backgroundColor: 'purple' }] }
+    });
+}
+
+function loadDemoData() {
+    const demoData = [
+        { Date: "2025-01-01", "Channel Name": "Tech World", Views: 1200, "Watch Time (hours)": 350, Likes: 150, Comments: 20, Shares: 10 },
+        { Date: "2025-01-01", "Channel Name": "Music Beats", Views: 2500, "Watch Time (hours)": 420, Likes: 220, Comments: 45, Shares: 15 },
+        { Date: "2025-01-02", "Channel Name": "Tech World", Views: 1400, "Watch Time (hours)": 370, Likes: 180, Comments: 25, Shares: 12 },
+        { Date: "2025-01-02", "Channel Name": "Music Beats", Views: 2600, "Watch Time (hours)": 450, Likes: 230, Comments: 40, Shares: 20 },
+        { Date: "2025-01-03", "Channel Name": "Cooking Zone", Views: 1100, "Watch Time (hours)": 300, Likes: 120, Comments: 15, Shares: 8 },
+        { Date: "2025-01-03", "Channel Name": "Gaming Legends", Views: 3500, "Watch Time (hours)": 500, Likes: 300, Comments: 60, Shares: 25 }
+    ];
+    renderCharts(demoData);
+}
+
+document.getElementById('fileInput').addEventListener('change', function(e) {
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: 'array' });
+        const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+        const jsonData = XLSX.utils.sheet_to_json(firstSheet);
+        renderCharts(jsonData);
+    };
+    reader.readAsArrayBuffer(this.files[0]);
+});
+</script>
+</body>
+</html>
